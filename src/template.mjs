@@ -27,6 +27,12 @@ nav.top a{margin-right:1em}
 .posts{list-style:none;padding-left:0}
 .posts li{margin-bottom:1em;padding-bottom:1em;border-bottom:1px solid var(--rule)}
 .posts .title{font-size:1.1em;font-weight:600}
+details{margin:.5em 0 1.5em}
+summary{cursor:pointer;color:var(--muted);padding:.4em 0}
+details.meta{font-size:.9em;margin-top:.25em}
+details.about{margin-top:2em}
+details.about>summary{font-size:1.4em;font-weight:700;color:var(--fg)}
+details code{overflow-wrap:anywhere}
 footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--rule);color:var(--muted);font-size:.85em}
 img{max-width:100%;height:auto}
 .full-site-banner{font-size:.85em;color:var(--muted);padding:.5em .75em;margin-bottom:1.25em;border:1px solid var(--rule);border-radius:4px}
@@ -44,7 +50,7 @@ function nav() {
 }
 
 function footer() {
-  return `<footer><p>Text-only mirror of the txid.uk ecosystem. No CSS frameworks, no JavaScript, no tracking. See <a href="https://txid.uk">txid.uk</a> for the full experience.</p></footer>`;
+  return `<footer><p>Text-only mirror of <a href="https://txid.uk">txid.uk</a>.</p></footer>`;
 }
 
 export function fullSiteBanner(url, label = 'View on full site') {

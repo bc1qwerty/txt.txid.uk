@@ -439,8 +439,10 @@ async function buildLanding(newsFeed, learnFeed) {
 
   const body = `
 <h1>txt.txid.uk</h1>
-<p>A text-only mirror of the <a href="https://txid.uk">txid.uk</a> ecosystem. Plain HTML. Minimal CSS. No JavaScript. No tracking.</p>
+<p>A text-only mirror of <a href="https://txid.uk">txid.uk</a>. No JavaScript, no tracking.</p>
+<details><summary>Who it is for</summary>
 <p>Built for readers who prefer unstyled content, screen readers, text browsers (Lynx, w3m), reader mode, and low-bandwidth connections.</p>
+</details>
 
 <h2>Latest News <a href="/news/">→ all ${newsPosts.length}</a></h2>
 <ul class="posts">
@@ -458,24 +460,33 @@ ${learnPreview}
 </ul>
 
 <h2>Censorship-resistant access</h2>
-<p>Also available via two protocol-level alternatives:</p>
+<p>Also available via:</p>
 <h3>Tor hidden service (v3 onion)</h3>
 <pre><code>http://3gtfnkxog3gymzodli5bzzr5uwahklap3jldaqohowldtdlhwfbcdeid.onion/</code></pre>
-<p class="meta">Open in <a href="https://www.torproject.org/download/">Tor Browser</a>. Self-hosted reverse proxy fronted by Tor, no third party in the anonymity path.</p>
+<details class="meta"><summary>How to use</summary>
+<p>Open in <a href="https://www.torproject.org/download/">Tor Browser</a>. Self-hosted reverse proxy fronted by Tor, no third party in the anonymity path.</p>
+</details>
 <h3>Gemini protocol</h3>
 <pre><code>gemini://gemini.txid.uk/</code></pre>
-<p class="meta">The entire mirror is also served over the <a href="https://geminiprotocol.net/">Gemini protocol</a> — a minimalist alternative to HTTP. No HTML, no CSS, no JavaScript, no cookies, no tracking. Requires a Gemini browser such as <a href="https://gmi.skyjake.fi/lagrange/">Lagrange</a> (desktop), <a href="https://github.com/makeworld-the-better-one/amfora">Amfora</a> (terminal), or <a href="https://ariane.app/">Ariane</a> (Android).</p>
+<details class="meta"><summary>How to use</summary>
+<p>The entire mirror is also served over the <a href="https://geminiprotocol.net/">Gemini protocol</a> — a minimalist alternative to HTTP. No HTML, no CSS, no JavaScript, no cookies, no tracking. Requires a Gemini browser such as <a href="https://gmi.skyjake.fi/lagrange/">Lagrange</a> (desktop), <a href="https://github.com/makeworld-the-better-one/amfora">Amfora</a> (terminal), or <a href="https://ariane.app/">Ariane</a> (Android).</p>
+</details>
 <h3>Gopher protocol</h3>
 <pre><code>gopher://gopher.txid.uk/</code></pre>
-<p class="meta">The 1991 pre-web hypertext system. Pure text menus and files, zero formatting. Requires a Gopher client such as <a href="https://www.floodgap.com/overbite/">OverbiteWX</a>, Lagrange (which also speaks Gopher), or the terminal command <code>nc gopher.txid.uk 70</code>.</p>
+<details class="meta"><summary>How to use</summary>
+<p>The 1991 pre-web hypertext system. Pure text menus and files, zero formatting. Requires a Gopher client such as <a href="https://www.floodgap.com/overbite/">OverbiteWX</a>, Lagrange (which also speaks Gopher), or the terminal command <code>nc gopher.txid.uk 70</code>.</p>
+</details>
 <h3>IPFS (content-addressed)</h3>
 <pre><code>https://ipfs.io/ipns/k51qzi5uqu5djaf06lbcq4kmw5hzrhkhrvpuqvpynq0jlgeic8kq1mzmt0mhb2/</code></pre>
-<p class="meta">This mirror is also pinned to <a href="https://ipfs.tech/">IPFS</a>. Every byte is addressed by its content hash — no central authority can alter or take down a specific version. The IPNS link above tracks the latest build; a <a href="https://docs.ipfs.tech/concepts/ipfs-gateway/#public-gateways">public gateway</a> fetches from any peer that has the content. For direct peer access, run <code>ipfs</code> locally and use the same path.</p>
-<p class="meta">The Gemini gemtext mirror is also pinned at <code>https://ipfs.io/ipns/k51qzi5uqu5djaf06lbcq4kmw5hzrhkhrvpuqvpynq0jlgeic8kq1mzmt0mhb2/gemini/</code> — content-addressed Gemini access without a Gemini server.</p>
+<details class="meta"><summary>How to use</summary>
+<p>This mirror is also pinned to <a href="https://ipfs.tech/">IPFS</a>. Every byte is addressed by its content hash — no central authority can alter or take down a specific version. The IPNS link above tracks the latest build; a <a href="https://docs.ipfs.tech/concepts/ipfs-gateway/#public-gateways">public gateway</a> fetches from any peer that has the content. For direct peer access, run <code>ipfs</code> locally and use the same path.</p>
+<p>The Gemini gemtext mirror is also pinned at <code>https://ipfs.io/ipns/k51qzi5uqu5djaf06lbcq4kmw5hzrhkhrvpuqvpynq0jlgeic8kq1mzmt0mhb2/gemini/</code> — content-addressed Gemini access without a Gemini server.</p>
+</details>
 
-<h2>About this mirror</h2>
+<details class="about"><summary>About this mirror</summary>
 <p>Every page here has a <code>&lt;link rel="canonical"&gt;</code> pointing back to the original. Search engines should index the originals; this mirror is a companion, not a replacement.</p>
 <p>Rebuilt as part of the news.txid.uk / learn.txid.uk deploy chain; may lag the originals until their next deploy.</p>
+</details>
 <p class="meta">Last built: ${new Date().toISOString()}</p>`;
 
   await emit(
