@@ -67,7 +67,7 @@ function renderBlock(lines) {
         i++;
       }
       if (i < lines.length) i++; // skip closing ```
-      out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
+      out.push(`<pre tabindex="0"><code>${esc(code.join('\n'))}</code></pre>`);
       continue;
     }
 

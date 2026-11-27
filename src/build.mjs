@@ -462,22 +462,22 @@ ${learnPreview}
 <h2>Censorship-resistant access</h2>
 <p>Also available via:</p>
 <h3>Tor hidden service (v3 onion)</h3>
-<pre><code>http://3gtfnkxog3gymzodli5bzzr5uwahklap3jldaqohowldtdlhwfbcdeid.onion/</code></pre>
+<pre tabindex="0"><code>http://3gtfnkxog3gymzodli5bzzr5uwahklap3jldaqohowldtdlhwfbcdeid.onion/</code></pre>
 <details class="meta"><summary>How to use</summary>
 <p>Open in <a href="https://www.torproject.org/download/">Tor Browser</a>. Self-hosted reverse proxy fronted by Tor, no third party in the anonymity path.</p>
 </details>
 <h3>Gemini protocol</h3>
-<pre><code>gemini://gemini.txid.uk/</code></pre>
+<pre tabindex="0"><code>gemini://gemini.txid.uk/</code></pre>
 <details class="meta"><summary>How to use</summary>
 <p>The entire mirror is also served over the <a href="https://geminiprotocol.net/">Gemini protocol</a> — a minimalist alternative to HTTP. No HTML, no CSS, no JavaScript, no cookies, no tracking. Requires a Gemini browser such as <a href="https://gmi.skyjake.fi/lagrange/">Lagrange</a> (desktop), <a href="https://github.com/makeworld-the-better-one/amfora">Amfora</a> (terminal), or <a href="https://ariane.app/">Ariane</a> (Android).</p>
 </details>
 <h3>Gopher protocol</h3>
-<pre><code>gopher://gopher.txid.uk/</code></pre>
+<pre tabindex="0"><code>gopher://gopher.txid.uk/</code></pre>
 <details class="meta"><summary>How to use</summary>
 <p>The 1991 pre-web hypertext system. Pure text menus and files, zero formatting. Requires a Gopher client such as <a href="https://www.floodgap.com/overbite/">OverbiteWX</a>, Lagrange (which also speaks Gopher), or the terminal command <code>nc gopher.txid.uk 70</code>.</p>
 </details>
 <h3>IPFS (content-addressed)</h3>
-<pre><code>https://ipfs.io/ipns/k51qzi5uqu5djaf06lbcq4kmw5hzrhkhrvpuqvpynq0jlgeic8kq1mzmt0mhb2/</code></pre>
+<pre tabindex="0"><code>https://ipfs.io/ipns/k51qzi5uqu5djaf06lbcq4kmw5hzrhkhrvpuqvpynq0jlgeic8kq1mzmt0mhb2/</code></pre>
 <details class="meta"><summary>How to use</summary>
 <p>This mirror is also pinned to <a href="https://ipfs.tech/">IPFS</a>. Every byte is addressed by its content hash — no central authority can alter or take down a specific version. The IPNS link above tracks the latest build; a <a href="https://docs.ipfs.tech/concepts/ipfs-gateway/#public-gateways">public gateway</a> fetches from any peer that has the content. For direct peer access, run <code>ipfs</code> locally and use the same path.</p>
 <p>The Gemini gemtext mirror is also pinned at <code>https://ipfs.io/ipns/k51qzi5uqu5djaf06lbcq4kmw5hzrhkhrvpuqvpynq0jlgeic8kq1mzmt0mhb2/gemini/</code> — content-addressed Gemini access without a Gemini server.</p>
