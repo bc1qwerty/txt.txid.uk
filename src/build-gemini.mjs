@@ -246,8 +246,7 @@ async function buildLanding(newsFeed, learnFeed) {
   const learnCount = (learnFeed && learnFeed.posts && learnFeed.posts.length) || 0;
 
   let doc = '# txt.txid.uk\n\n';
-  doc += 'A text-only mirror of the txid.uk ecosystem, reachable via the Gemini protocol.\n\n';
-  doc += 'Gemini is an internet protocol between Gopher and HTTP. No HTML, no CSS, no JavaScript, no cookies, no tracking. Just content.\n\n';
+  doc += 'A text-only mirror of the txid.uk sites over Gemini.\n\n';
   doc += '## Sections\n\n';
   doc += `=> /news/ News, ${newsCount} posts`;
   if (digestCount) doc += ` + ${digestCount} digests`;
@@ -260,8 +259,7 @@ async function buildLanding(newsFeed, learnFeed) {
   doc += `=> gopher://gopher.txid.uk/ Gopher protocol (port 70)\n`;
   doc += `=> https://txid.uk/ Full-featured txid.uk ecosystem\n\n`;
   doc += '## About\n\n';
-  doc += 'Part of the txid.uk ecosystem. Brutalist by design.\n\n';
-  doc += `Rebuilt as part of the news.txid.uk / learn.txid.uk deploy chain; may lag until their next deploy.\n`;
+  doc += `Rebuilt on each news.txid.uk / learn.txid.uk deploy, so it can lag behind.\n`;
   doc += `Last built: ${new Date().toISOString()}\n\n`;
   doc += '=> https://github.com/bc1qwerty/txt.txid.uk Source code\n';
 

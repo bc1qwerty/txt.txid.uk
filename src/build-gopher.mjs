@@ -214,12 +214,8 @@ async function buildRoot(newsStats, learnStats) {
   lines.push(gInfo('     txt.txid.uk - Gopher mirror'));
   lines.push(gInfo('======================================'));
   lines.push(gInfo(''));
-  lines.push(gInfo('A text-only mirror of the txid.uk ecosystem'));
-  lines.push(gInfo('reachable over the Gopher protocol (RFC 1436).'));
-  lines.push(gInfo(''));
-  lines.push(gInfo('Gopher is the 1991 hypertext system that HTTP'));
-  lines.push(gInfo('replaced. No HTML, no CSS, no JavaScript.'));
-  lines.push(gInfo('Just menus and text files.'));
+  lines.push(gInfo('A text-only mirror of the txid.uk sites'));
+  lines.push(gInfo('over Gopher (RFC 1436).'));
   lines.push(gInfo(''));
   lines.push(gDir(`News  (${newsStats.count} posts + ${newsStats.digests} digests)`, '/news/'));
   lines.push(gDir(`Learn (${learnStats.count} entries, en/ko/ja)`, '/learn/'));
