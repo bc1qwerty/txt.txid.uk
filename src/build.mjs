@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// txt.txid.uk builder — fetches both feeds and emits plain HTML into dist/.
+// txt.txid.uk builder, fetches both feeds and emits plain HTML into dist/.
 // Zero external dependencies.
 
 import { mkdir, writeFile, rm, readFile, copyFile } from 'node:fs/promises';
@@ -15,11 +15,11 @@ import { assertFeedFloor, FEED_TIMEOUT_MS } from './feed-guard.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const ROOT = resolve(__dirname, '..');
-// 옆 디렉토리에 짓고 끝에서 바꿔 끼운다 — 빌드가 중간에 죽어도 반쯤 찬 산출물이 배포·동기화 대상이 되지 않는다.
+// 옆 디렉토리에 짓고 끝에서 바꿔 끼운다. 빌드가 중간에 죽어도 반쯤 찬 산출물이 배포·동기화 대상이 되지 않는다.
 const FINAL = join(ROOT, 'dist');
 const DIST = buildDirFor(FINAL);
 
-// Local file paths (옛 acer 배치 — 맥에는 이 경로가 없어 늘 라이브 URL 로 간다).
+// Local file paths (옛 acer 배치, 맥에는 이 경로가 없어 늘 라이브 URL 로 간다).
 // Used when txt is built on the same machine as the origin
 // sites (always fresher than live URLs since those depend on deploy propagation).
 const LOCAL_NEWS_FEED = '/data/projects/news.txid.uk/public/txt-feed.json';
@@ -87,7 +87,7 @@ function isDigestPost(p) {
 
 // ⚠ encodeURIComponent 를 쓰면 안 된다. 출력 디렉토리 이름이 리터럴
 //   `bond%20market` 이 되는데, 링크의 `%20` 은 CF Pages 가 공백으로 디코드해
-//   `bond market` 디렉토리를 찾는다 — 그런 디렉토리는 없으니 404 다.
+//   `bond market` 디렉토리를 찾는다. 그런 디렉토리는 없으니 404 다.
 //   실측: 링크로 등장한 태그 URL 255개 중 92개가 404 였고, 그 92개 전부가
 //   `%` 를 포함했다(상관 100%). URL-safe 슬러그로 만들면 파일명과 링크가
 //   같은 문자열이라 양쪽이 항상 맞는다.
@@ -101,7 +101,7 @@ function tagSlug(tag) {
   // 페이지가 조용히 합쳐진다. 지금 데이터엔 충돌이 없지만, 생기면 알린다.
   const prev = _tagSlugSeen.get(slug);
   if (prev !== undefined && prev !== display && !_tagSlugWarned.has(slug)) {
-    // 실제 사례: "censorship resistance" 와 "censorship-resistance" 가 공존한다 —
+    // 실제 사례: "censorship resistance" 와 "censorship-resistance" 가 공존한다.
     // 의미가 같은 표기 차이라 합쳐지는 쪽이 오히려 맞다. 그래도 새 충돌은 알린다.
     console.warn(`[tags] 슬러그 충돌: "${prev}" 와 "${display}" → ${slug} (페이지가 합쳐진다)`);
     _tagSlugWarned.add(slug);
@@ -147,7 +147,7 @@ ${posts
   .map(
     (p) => `<li>
 <div class="title"><a href="${newsPostPath(p)}">${esc(p.title)}</a></div>
-<div class="meta">${fmtDate(p.date)}${p.category ? ' · ' + esc(p.category) : ''}${p.summary ? ' — ' + esc(p.summary) : ''}</div>
+<div class="meta">${fmtDate(p.date)}${p.category ? ' · ' + esc(p.category) : ''}${p.summary ? ' - ' + esc(p.summary) : ''}</div>
 </li>`
   )
   .join('\n')}
@@ -156,7 +156,7 @@ ${posts
   await emit(
     'news/index.html',
     renderPage({
-      title: 'News — txt.txid.uk',
+      title: 'News | txt.txid.uk',
       description: 'Text-only mirror of news.txid.uk',
       canonical: 'https://news.txid.uk',
       body: listBody,
@@ -192,7 +192,7 @@ ${tagsHtml}
     await emit(
       relPath,
       renderPage({
-        title: `${p.title} — txt.txid.uk`,
+        title: `${p.title} | txt.txid.uk`,
         description: p.summary,
         canonical: p.canonicalUrl,
         lang: 'en',
@@ -210,13 +210,13 @@ async function buildNewsTags(feed) {
   if (!feed) return { count: 0 };
   const posts = feed.posts || [];
 
-  // Collect tag -> posts map (skip digests — they don't use tags meaningfully)
+  // Collect tag -> posts map (skip digests, they don't use tags meaningfully)
   const tagMap = new Map();
   for (const p of posts) {
     if (isDigestPost(p)) continue;
     for (const tag of p.tags || []) {
       if (!String(tag).trim()) continue;
-      // 키는 슬러그다 — 표기만 다른 태그("censorship resistance" / "censorship-resistance")는
+      // 키는 슬러그다. 표기만 다른 태그("censorship resistance" / "censorship-resistance")는
       // 같은 주소로 나가므로 여기서 합쳐야 한다. 표기별로 두면 뒤 것이 앞 페이지를 덮어쓴다.
       const key = tagSlug(tag);
       if (!tagMap.has(key)) tagMap.set(key, { display: tag, posts: [] });
@@ -225,7 +225,7 @@ async function buildNewsTags(feed) {
     }
   }
 
-  // Tag index page — all tags with post counts
+  // Tag index page, all tags with post counts
   const sortedTags = [...tagMap.entries()].sort(
     ([a], [b]) => tagMap.get(b).posts.length - tagMap.get(a).posts.length || a.localeCompare(b)
   );
@@ -246,7 +246,7 @@ ${sortedTags
   await emit(
     'news/tag/index.html',
     renderPage({
-      title: 'News tags — txt.txid.uk',
+      title: 'News tags | txt.txid.uk',
       description: 'Browse news posts by tag',
       canonical: 'https://news.txid.uk',
       body: indexBody,
@@ -264,7 +264,7 @@ ${items
   .map(
     (p) => `<li>
 <div class="title"><a href="${newsPostPath(p)}">${esc(p.title)}</a></div>
-<div class="meta">${fmtDate(p.date)}${p.category ? ' · ' + esc(p.category) : ''}${p.summary ? ' — ' + esc(p.summary) : ''}</div>
+<div class="meta">${fmtDate(p.date)}${p.category ? ' · ' + esc(p.category) : ''}${p.summary ? ' - ' + esc(p.summary) : ''}</div>
 </li>`
   )
   .join('\n')}
@@ -273,7 +273,7 @@ ${items
     await emit(
       `news/tag/${tagSlug(display)}/index.html`,
       renderPage({
-        title: `${display} — news tag — txt.txid.uk`,
+        title: `${display} | news tag | txt.txid.uk`,
         description: `News posts tagged ${display}`,
         canonical: 'https://news.txid.uk',
         body: tagBody,
@@ -321,7 +321,7 @@ ${langSections.join('\n')}`;
   await emit(
     'learn/index.html',
     renderPage({
-      title: 'Learn — txt.txid.uk',
+      title: 'Learn | txt.txid.uk',
       description: 'Text-only mirror of learn.txid.uk',
       canonical: 'https://learn.txid.uk',
       body: learnIndexBody,
@@ -341,7 +341,7 @@ ${langSections.join('\n')}`;
     await emit(
       `learn/${lang}/index.html`,
       renderPage({
-        title: `Learn (${lang}) — txt.txid.uk`,
+        title: `Learn (${lang}) | txt.txid.uk`,
         description: `Text-only mirror of learn.txid.uk (${lang})`,
         canonical: `https://learn.txid.uk/${lang}/`,
         body: `
@@ -375,7 +375,7 @@ ${p.summary ? `<div class="meta">${esc(p.summary)}</div>` : ''}
       await emit(
         `learn/${lang}/${section}/index.html`,
         renderPage({
-          title: `${section} (${lang}) — txt.txid.uk`,
+          title: `${section} (${lang}) | txt.txid.uk`,
           canonical: `https://learn.txid.uk/${lang}/${section}/`,
           lang,
           body: sectionBody,
@@ -397,7 +397,7 @@ ${bodyHtml}
         await emit(
           `learn/${lang}/${section}/${learnSlug(p.slug)}/index.html`,
           renderPage({
-            title: `${p.title} — txt.txid.uk`,
+            title: `${p.title} | txt.txid.uk`,
             description: p.summary,
             canonical: p.canonicalUrl,
             lang,
@@ -422,7 +422,7 @@ async function buildLanding(newsFeed, learnFeed) {
     .map(
       (p) => `<li>
 <div class="title"><a href="${newsPostPath(p)}">${esc(p.title)}</a></div>
-<div class="meta">${fmtDate(p.date)}${p.category ? ' · ' + esc(p.category) : ''}${p.summary ? ' — ' + esc(p.summary) : ''}</div>
+<div class="meta">${fmtDate(p.date)}${p.category ? ' · ' + esc(p.category) : ''}${p.summary ? ' - ' + esc(p.summary) : ''}</div>
 </li>`
     )
     .join('\n');
@@ -456,7 +456,7 @@ ${learnPreview}
 
 <h2>Feeds</h2>
 <ul>
-<li><a href="/feed.xml">RSS feed</a> — combined news and learn, latest 50 items</li>
+<li><a href="/feed.xml">RSS feed</a>, combined news and learn, latest 50 items</li>
 </ul>
 
 <h2>Censorship-resistant access</h2>
@@ -469,7 +469,7 @@ ${learnPreview}
 <h3>Gemini protocol</h3>
 <pre tabindex="0"><code>gemini://gemini.txid.uk/</code></pre>
 <details class="meta"><summary>How to use</summary>
-<p>The entire mirror is also served over the <a href="https://geminiprotocol.net/">Gemini protocol</a> — a minimalist alternative to HTTP. No HTML, no CSS, no JavaScript, no cookies, no tracking. Requires a Gemini browser such as <a href="https://gmi.skyjake.fi/lagrange/">Lagrange</a> (desktop), <a href="https://github.com/makeworld-the-better-one/amfora">Amfora</a> (terminal), or <a href="https://ariane.app/">Ariane</a> (Android).</p>
+<p>The entire mirror is also served over the <a href="https://geminiprotocol.net/">Gemini protocol</a>, a minimalist alternative to HTTP. No HTML, no CSS, no JavaScript, no cookies, no tracking. Requires a Gemini browser such as <a href="https://gmi.skyjake.fi/lagrange/">Lagrange</a> (desktop), <a href="https://github.com/makeworld-the-better-one/amfora">Amfora</a> (terminal), or <a href="https://ariane.app/">Ariane</a> (Android).</p>
 </details>
 <h3>Gopher protocol</h3>
 <pre tabindex="0"><code>gopher://gopher.txid.uk/</code></pre>
@@ -479,8 +479,8 @@ ${learnPreview}
 <h3>IPFS (content-addressed)</h3>
 <pre tabindex="0"><code>https://ipfs.io/ipns/k51qzi5uqu5djaf06lbcq4kmw5hzrhkhrvpuqvpynq0jlgeic8kq1mzmt0mhb2/</code></pre>
 <details class="meta"><summary>How to use</summary>
-<p>This mirror is also pinned to <a href="https://ipfs.tech/">IPFS</a>. Every byte is addressed by its content hash — no central authority can alter or take down a specific version. The IPNS link above tracks the latest build; a <a href="https://docs.ipfs.tech/concepts/ipfs-gateway/#public-gateways">public gateway</a> fetches from any peer that has the content. For direct peer access, run <code>ipfs</code> locally and use the same path.</p>
-<p>The Gemini gemtext mirror is also pinned at <code>https://ipfs.io/ipns/k51qzi5uqu5djaf06lbcq4kmw5hzrhkhrvpuqvpynq0jlgeic8kq1mzmt0mhb2/gemini/</code> — content-addressed Gemini access without a Gemini server.</p>
+<p>This mirror is also pinned to <a href="https://ipfs.tech/">IPFS</a>. Every byte is addressed by its content hash, no central authority can alter or take down a specific version. The IPNS link above tracks the latest build; a <a href="https://docs.ipfs.tech/concepts/ipfs-gateway/#public-gateways">public gateway</a> fetches from any peer that has the content. For direct peer access, run <code>ipfs</code> locally and use the same path.</p>
+<p>The Gemini gemtext mirror is also pinned at <code>https://ipfs.io/ipns/k51qzi5uqu5djaf06lbcq4kmw5hzrhkhrvpuqvpynq0jlgeic8kq1mzmt0mhb2/gemini/</code>, content-addressed Gemini access without a Gemini server.</p>
 </details>
 
 <details class="about"><summary>About this mirror</summary>
@@ -492,7 +492,7 @@ ${learnPreview}
   await emit(
     'index.html',
     renderPage({
-      title: 'txt.txid.uk — text-only mirror',
+      title: 'txt.txid.uk | text-only mirror',
       description: 'Text-only mirror of the txid.uk ecosystem',
       canonical: SITE_URL,
       body,
@@ -536,7 +536,7 @@ async function buildFeed(newsFeed, learnFeed) {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>txt.txid.uk — Text-only mirror</title>
+    <title>txt.txid.uk | Text-only mirror</title>
     <link>${SITE_URL}</link>
     <description>Text-only mirror of the txid.uk ecosystem. News, learn, and more.</description>
     <language>en</language>
@@ -569,7 +569,7 @@ Disallow:
 }
 
 // ── _headers (Cloudflare Pages security headers) ──
-// CSP pins the single inline <style> block by sha256 — no 'unsafe-inline',
+// CSP pins the single inline <style> block by sha256, no 'unsafe-inline',
 // matching the ecosystem strict-CSP standard. Keep each line well under the
 // 2KB Cloudflare Pages limit (lines over it are silently dropped).
 async function buildHeaders() {
@@ -600,7 +600,7 @@ async function buildRedirects() {
 
 // ── sitemap.xml ── (2026-09-16 제거)
 // ⚠ 다시 만들지 말 것. 이 사이트는 template.mjs 79행에서 **전 페이지에**
-//   `noindex, follow` 를 박는다 — 원본(news/learn)만 색인시키고 이 미러는
+//   `noindex, follow` 를 박는다. 원본(news/learn)만 색인시키고 이 미러는
 //   색인시키지 않는 것이 방침이다(README). 그런데 사이트맵은 «이 URL 들을
 //   색인해 달라»는 신호라 방침과 정면으로 모순된다. 크롤러가 991개 URL 을
 //   전부 훑고 전부 'noindex 로 제외' 로 쌓이는 낭비만 남았다.
@@ -622,7 +622,7 @@ async function build404() {
   await emit(
     '404.html',
     renderPage({
-      title: 'Not found — txt.txid.uk',
+      title: 'Not found | txt.txid.uk',
       description: 'Page not found',
       body,
     })
@@ -642,7 +642,7 @@ async function main() {
   ]);
   assertFeedFloor(newsFeed, learnFeed);
 
-  // 하한 검사 뒤에 비운다 — 피드가 비어 실패한 빌드가 옛 산출물을 지우면 단독 rsync --delete 가 미러를 비운다.
+  // 하한 검사 뒤에 비운다. 피드가 비어 실패한 빌드가 옛 산출물을 지우면 단독 rsync --delete 가 미러를 비운다.
   await sweepStaleBuildDirs(FINAL);
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });

@@ -15,7 +15,7 @@ import { assertFeedFloor, FEED_TIMEOUT_MS } from './feed-guard.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const ROOT = resolve(__dirname, '..');
-// 옆 디렉토리에 짓고 끝에서 바꿔 끼운다 — 빌드가 중간에 죽어도 반쯤 찬 산출물이 배포·동기화 대상이 되지 않는다.
+// 옆 디렉토리에 짓고 끝에서 바꿔 끼운다. 빌드가 중간에 죽어도 반쯤 찬 산출물이 배포·동기화 대상이 되지 않는다.
 const FINAL = join(ROOT, 'dist-gopher');
 const DIST = buildDirFor(FINAL);
 
@@ -45,8 +45,8 @@ async function fetchFeed(url) {
 async function emit(relPath, content) {
   const full = join(DIST, relPath);
   await mkdir(dirname(full), { recursive: true });
-  // 홀로 선 `.` 줄은 RFC 1436 의 본문 끝 — 글이 거기서 잘린다.
-  if (relPath.endsWith('.txt') && /^\.\r?$/m.test(content)) throw new Error(`gopher: 홀로 선 '.' 줄 — ${relPath}`);
+  // 홀로 선 `.` 줄은 RFC 1436 의 본문 끝, 글이 거기서 잘린다.
+  if (relPath.endsWith('.txt') && /^\.\r?$/m.test(content)) throw new Error(`gopher: 홀로 선 '.' 줄, ${relPath}`);
   await writeFile(full, content);
 }
 
@@ -246,7 +246,7 @@ async function main() {
   ]);
   assertFeedFloor(newsFeed, learnFeed);
 
-  // 하한 검사 뒤에 비운다 — 피드가 비어 실패한 빌드가 옛 산출물을 지우면 단독 rsync --delete 가 미러를 비운다.
+  // 하한 검사 뒤에 비운다. 피드가 비어 실패한 빌드가 옛 산출물을 지우면 단독 rsync --delete 가 미러를 비운다.
   await sweepStaleBuildDirs(FINAL);
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
@@ -258,7 +258,7 @@ async function main() {
   ]);
   await buildRoot(newsStats, learnStats);
 
-  // robots.txt — allow Veronica-2 and all Gopher crawlers
+  // robots.txt, allow Veronica-2 and all Gopher crawlers
   await emit('robots.txt', 'User-agent: *\nAllow: /\n\nUser-agent: veronica\nAllow: /\n');
 
   await swapIn(DIST, FINAL);

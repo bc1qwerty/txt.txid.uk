@@ -2,7 +2,7 @@ import { outsideCode, unwrapComponents } from './unwrap-components.mjs';
 // Minimal markdown-to-HTML renderer. Zero dependencies.
 // Handles: headings, paragraphs, bold/italic, inline code, code blocks,
 // links, lists (ul/ol), blockquotes, horizontal rules, tables (basic).
-// Deliberately limited — brutalist mirror, not full commonmark.
+// Deliberately limited, brutalist mirror, not full commonmark.
 
 const esc = (s) =>
   String(s)
@@ -127,7 +127,7 @@ function renderBlock(lines) {
       continue;
     }
 
-    // paragraph — consume until blank or block token
+    // paragraph, consume until blank or block token
     const p = [line];
     i++;
     while (
@@ -145,7 +145,7 @@ function renderBlock(lines) {
 
 const LIST_ITEM = /^(\s*)([-*+]|\d+\.)\s+(.*)$/;
 
-// lines[i] 에서 시작하는 목록 하나. 더 들여쓴 항목은 바로 앞 항목의 하위 목록이 된다 —
+// lines[i] 에서 시작하는 목록 하나. 더 들여쓴 항목은 바로 앞 항목의 하위 목록이 된다.
 // 예전엔 들여쓴 `-` 가 문단으로 뭉개지고, 그 뒤 번호 목록이 1 부터 다시 시작했다.
 function renderList(lines, i) {
   const first = lines[i].match(LIST_ITEM);
@@ -195,7 +195,7 @@ function stripJsxOutsideCode(md) {
   md = md.replace(/^\s*import\s+[^;\n]+\s+from\s+['"][^'"]+['"];?\s*$/gm, '');
   md = md.replace(/^\s*import\s+['"][^'"]+['"];?\s*$/gm, '');
   // Mermaid JSX with --> arrows in props (our regex [^>]* breaks otherwise)
-  // Mermaid uses template-literal props with <br/> inside — match up to `} />
+  // Mermaid uses template-literal props with <br/> inside, match up to `} />
   md = md.replace(/<Mermaid\b\s+code=\{`[\s\S]*?`\}\s*\/>/g, '');
   md = md.replace(/<Mermaid\b[\s\S]*?<\/Mermaid>/g, '');
   // PascalCase JSX components

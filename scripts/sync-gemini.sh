@@ -6,7 +6,7 @@ set -e
 DIST_GEMINI="$(dirname "$0")/../dist-gemini"
 
 if [ ! -d "$DIST_GEMINI" ]; then
-  echo "error: $DIST_GEMINI does not exist — run build:gemini first"
+  echo "error: $DIST_GEMINI does not exist, run build:gemini first"
   exit 1
 fi
 

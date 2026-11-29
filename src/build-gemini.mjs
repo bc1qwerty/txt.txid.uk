@@ -15,7 +15,7 @@ import { assertFeedFloor, FEED_TIMEOUT_MS } from './feed-guard.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const ROOT = resolve(__dirname, '..');
-// 옆 디렉토리에 짓고 끝에서 바꿔 끼운다 — 빌드가 중간에 죽어도 반쯤 찬 산출물이 배포·동기화 대상이 되지 않는다.
+// 옆 디렉토리에 짓고 끝에서 바꿔 끼운다. 빌드가 중간에 죽어도 반쯤 찬 산출물이 배포·동기화 대상이 되지 않는다.
 const FINAL = join(ROOT, 'dist-gemini');
 const DIST = buildDirFor(FINAL);
 
@@ -131,7 +131,7 @@ async function buildNews(feed) {
   if (digests.length) {
     list += '## Daily digests\n\n';
     for (const p of digests) {
-      list += `=> digest/${p.slug}.gmi ${fmtDate(p.date)} — ${p.title}\n`;
+      list += `=> digest/${p.slug}.gmi ${fmtDate(p.date)}, ${p.title}\n`;
     }
     list += '\n';
   }
@@ -139,7 +139,7 @@ async function buildNews(feed) {
   list += '## Articles\n\n';
   for (const p of posts) {
     const date = fmtDate(p.date);
-    list += `=> post/${p.slug}.gmi ${date} — ${p.title}\n`;
+    list += `=> post/${p.slug}.gmi ${date}, ${p.title}\n`;
   }
   list += '\n=> / Home\n';
   await emit('news/index.gmi', list);
@@ -148,7 +148,7 @@ async function buildNews(feed) {
   const sortedAll = [...allEntries].sort((a, b) => new Date(b.date) - new Date(a.date));
   await emit('news/atom.xml', buildAtomFeed(sortedAll));
 
-  // robots.txt — let Gemini crawlers (Kennedy etc.) freely index us
+  // robots.txt, let Gemini crawlers (Kennedy etc.) freely index us
   await emit('robots.txt', 'User-agent: *\nAllow: /\n');
 
   // Individual posts
@@ -202,7 +202,7 @@ async function buildLearn(feed) {
 
   for (const [lang, sections] of byLang) {
     // Per-language index
-    let langIdx = `# Learn — ${lang}\n\n`;
+    let langIdx = `# Learn, ${lang}\n\n`;
     for (const [section, items] of sections) {
       langIdx += `=> /learn/${lang}/${section}/ ${section} (${items.length})\n`;
     }
@@ -249,11 +249,11 @@ async function buildLanding(newsFeed, learnFeed) {
   doc += 'A text-only mirror of the txid.uk ecosystem, reachable via the Gemini protocol.\n\n';
   doc += 'Gemini is an internet protocol between Gopher and HTTP. No HTML, no CSS, no JavaScript, no cookies, no tracking. Just content.\n\n';
   doc += '## Sections\n\n';
-  doc += `=> /news/ News — ${newsCount} posts`;
+  doc += `=> /news/ News, ${newsCount} posts`;
   if (digestCount) doc += ` + ${digestCount} digests`;
   doc += '\n';
   doc += `=> /news/atom.xml News Atom feed\n`;
-  doc += `=> /learn/ Learn — ${learnCount} entries (en, ko, ja)\n\n`;
+  doc += `=> /learn/ Learn, ${learnCount} entries (en, ko, ja)\n\n`;
   doc += '## Other access methods\n\n';
   doc += `=> https://txt.txid.uk/ Clearnet text-only mirror (HTML)\n`;
   doc += `=> http://3gtfnkxog3gymzodli5bzzr5uwahklap3jldaqohowldtdlhwfbcdeid.onion/ Tor hidden service (v3 onion)\n`;
@@ -280,7 +280,7 @@ async function main() {
   ]);
   assertFeedFloor(newsFeed, learnFeed);
 
-  // 하한 검사 뒤에 비운다 — 피드가 비어 실패한 빌드가 옛 산출물을 지우면 단독 rsync --delete 가 미러를 비운다.
+  // 하한 검사 뒤에 비운다. 피드가 비어 실패한 빌드가 옛 산출물을 지우면 단독 rsync --delete 가 미러를 비운다.
   await sweepStaleBuildDirs(FINAL);
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });

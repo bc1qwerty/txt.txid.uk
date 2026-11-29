@@ -8,17 +8,17 @@ export function unwrapComponents(md) {
       const m = /^\s*(q|a|explain):\s*(.*)$/.exec(line);
       if (!m) continue;
       if (m[1] === 'q') out.push(`- Q. ${m[2]}`);
-      else if (out.length) out[out.length - 1] += m[1] === 'a' ? ` — A. ${m[2]}` : ` (${m[2]})`;
+      else if (out.length) out[out.length - 1] += m[1] === 'a' ? `, A. ${m[2]}` : ` (${m[2]})`;
     }
     return out.length ? `\n${out.join('\n')}\n` : '';
   });
   md = md.replace(/<\/?(?:InfoBox|CompareTable)\b[^>]*>/g, '');
-  // 원문(다이제스트 출처)의 링크 주소에 HTML 엔티티가 그대로 온다 — 주소 안의 `&amp;` 는 `&` 다.
+  // 원문(다이제스트 출처)의 링크 주소에 HTML 엔티티가 그대로 온다. 주소 안의 `&amp;` 는 `&` 다.
   // 원문이 이중으로 인코딩해 온 것(`&amp;amp;`)도 한 번에 푼다.
   return md.replace(/\]\(([^)\s]+)/g, (_, url) => `](${url.replace(/&(?:amp;)+/g, '&')}`);
 }
 
-// 코드 블록과 인라인 코드는 컴포넌트·태그 제거에서 뺀다 — `<InfoBox>` 를 설명하는 글의 코드가 빈 값이 됐다.
+// 코드 블록과 인라인 코드는 컴포넌트·태그 제거에서 뺀다. `<InfoBox>` 를 설명하는 글의 코드가 빈 값이 됐다.
 // 코드를 자리표로 바꿔 두고 fn 을 돌린 뒤 되돌린다(잘라서 따로 돌리면 코드를 품은 여러 줄 컴포넌트가 안 맞는다).
 export function outsideCode(md, fn) {
   const kept = [];

@@ -255,7 +255,7 @@ test('swapIn: 죽은 잠금에 대기자가 몰려도 모두 끝나고 잠금·�
     const b = join(root, `b-${i}`); await mkdir(b); await writeFile(join(b, 'v'), String(i));
     await swapIn(b, final, { isAlive, waitMs: 10_000 });
   });
-  // 프로세스 사이의 배타는 여러 프로세스 스트레스 리그로 본다 — 여기서는 모두 끝나고 잠금·회수 표시가 남지 않는지.
+  // 프로세스 사이의 배타는 여러 프로세스 스트레스 리그로 본다. 여기서는 모두 끝나고 잠금·회수 표시가 남지 않는지.
   await Promise.all(runs);
   const left = (await readdir(root)).filter((n) => n.startsWith('dist'));
   assert.deepEqual(left, ['dist']);

@@ -23,7 +23,7 @@ function stripJsxOutsideCode(md) {
   md = md.replace(/^\s*import\s+[^;\n]+\s+from\s+['"][^'"]+['"];?\s*$/gm, '');
   md = md.replace(/^\s*import\s+['"][^'"]+['"];?\s*$/gm, '');
   // Mermaid JSX components have `-->` arrows inside props; match up to /> or </Mermaid>
-  // Mermaid uses template-literal props with <br/> inside — match up to `} />
+  // Mermaid uses template-literal props with <br/> inside, match up to `} />
   md = md.replace(/<Mermaid\b\s+code=\{`[\s\S]*?`\}\s*\/>/g, '');
   md = md.replace(/<Mermaid\b[\s\S]*?<\/Mermaid>/g, '');
   // JSX self-closing and paired tags (PascalCase components)
@@ -33,7 +33,7 @@ function stripJsxOutsideCode(md) {
   // HTML inline tags that leak through MDX: details/summary/br
   md = md.replace(/<br\s*\/?>/gi, '\n');
   md = md.replace(/<\/?(?:details|summary)[^>]*>/gi, '');
-  // Known HTML tags only — preserve placeholder notation like <pubKeyHash>, <sig>
+  // Known HTML tags only, preserve placeholder notation like <pubKeyHash>, <sig>
   md = md.replace(/<\/?(?:div|span|p|em|strong|i|b|u|a|ul|ol|li|h[1-6]|table|tr|td|th|tbody|thead|tfoot|pre|blockquote|section|article|nav|aside|header|footer|main|figure|figcaption|sub|sup|small|code|kbd|mark|hr|img|dl|dt|dd)\b[^>]*>/gi, '');
   // HTML comments
   md = md.replace(/<!--[\s\S]*?-->/g, '');
@@ -154,7 +154,7 @@ export function markdownToGemtext(md) {
 
     // Unordered or ordered list
     if (/^([-*+]|\d+\.)\s+/.test(line)) {
-      // 들여쓴 하위 항목도 같은 목록으로 편다(gemtext 는 중첩이 없다) — 안 그러면 문단으로 뭉개진다.
+      // 들여쓴 하위 항목도 같은 목록으로 편다(gemtext 는 중첩이 없다). 안 그러면 문단으로 뭉개진다.
       while (i < lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])) {
         const itemText = lines[i].replace(/^\s*([-*+]|\d+\.)\s+/, '');
         // Task list checkbox
@@ -180,7 +180,7 @@ export function markdownToGemtext(md) {
       i + 1 < lines.length &&
       /^[\s|:\-]+$/.test(lines[i + 1])
     ) {
-      // 미리 서식된 블록 안에서는 굵게·링크 문법이 글자 그대로 보인다 — 칸은 글자만 남기고 링크는 표 뒤 `=>` 줄로.
+      // 미리 서식된 블록 안에서는 굵게·링크 문법이 글자 그대로 보인다. 칸은 글자만 남기고 링크는 표 뒤 `=>` 줄로.
       const tableLinks = [];
       const row = (l) => {
         const { text, links } = extractLinks(l);
@@ -204,7 +204,7 @@ export function markdownToGemtext(md) {
       continue;
     }
 
-    // Paragraph — consume until blank or block token
+    // Paragraph, consume until blank or block token
     const p = [line];
     i++;
     while (
