@@ -4,8 +4,8 @@ import { esc } from './markdown.mjs';
 const SITE_URL = 'https://txt.txid.uk';
 
 const CSS = `
-:root{--fg:#111;--bg:#fff;--muted:#666;--rule:#ccc;--link:#0645ad;--visited:#551a8b}
-@media (prefers-color-scheme:dark){:root{--fg:#e4e4e4;--bg:#111;--muted:#9a9a9a;--rule:#333;--link:#89b4fa;--visited:#b4a7d6}}
+:root{--fg:#e4e4e4;--bg:#111;--muted:#9a9a9a;--rule:#333;--link:#89b4fa;--visited:#b4a7d6;color-scheme:dark}
+@media print{:root{--fg:#111;--bg:#fff;--muted:#666;--rule:#ccc;--link:#0645ad;--visited:#551a8b;color-scheme:light}}
 html{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);line-height:1.6}
 body{max-width:40em;margin:2em auto;padding:0 1em}
 a{color:var(--link)}a:visited{color:var(--visited)}
