@@ -46,7 +46,7 @@ img{max-width:100%;height:auto}
 export const CSS_SHA256 = createHash('sha256').update(CSS).digest('base64');
 
 function nav() {
-  return '<nav class="top" aria-label="Primary"><a href="/">txt.txid.uk</a><a href="/news/">News</a><a href="/learn/">Learn</a><a href="/feed.xml">RSS</a></nav>';
+  return '<nav class="top" aria-label="Primary"><a href="/">TXT</a><a href="/news/">News</a><a href="/learn/">Learn</a><a href="/feed.xml">RSS</a></nav>';
 }
 
 function footer() {
