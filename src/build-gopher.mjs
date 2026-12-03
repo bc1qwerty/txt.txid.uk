@@ -71,7 +71,10 @@ function fmtDate(iso) {
   try {
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.toISOString().slice(0, 10);
+    // The sites write Korean time. A value without an offset ("2026-12-02T06:11") is that day as written: read as
+    // local time and printed in UTC it came out a day early. One with an offset or Z is shown as its Korean day.
+    if (!/(Z|[+-]\d{2}:?\d{2})$/.test(String(iso))) return String(iso).slice(0, 10);
+    return new Date(d.getTime() + 9 * 3600000).toISOString().slice(0, 10);
   } catch {
     return '';
   }
