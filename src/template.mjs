@@ -3,6 +3,8 @@ import { esc } from './markdown.mjs';
 
 const SITE_URL = 'https://txt.txid.uk';
 
+// The last four lines: the fleet scrollbar rule (2026-12-04): no page scrollbar, a reading-position line instead,
+// inner scrollbars hidden on touch screens and in the installed app.
 const CSS = `
 :root{--fg:#e4e4e4;--bg:#111;--muted:#9a9a9a;--rule:#333;--link:#89b4fa;--visited:#b4a7d6;color-scheme:dark}
 @media print{:root{--fg:#111;--bg:#fff;--muted:#666;--rule:#ccc;--link:#0645ad;--visited:#551a8b;color-scheme:light}}
@@ -39,6 +41,10 @@ img{max-width:100%;height:auto}
 .full-site-banner a{color:var(--link)}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--bg);color:var(--fg);padding:.5em 1em;border:1px solid var(--link);z-index:100}
 .skip-link:focus{left:1em;top:1em}
+html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+@media (pointer:coarse),(display-mode:standalone){*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}}
+@supports (animation-timeline:scroll()){body::after{content:"";position:fixed;top:0;left:0;width:100%;height:2px;background:#f7931a;transform-origin:0 50%;transform:scaleX(0);z-index:1000;pointer-events:none;animation:read-position linear both;animation-timeline:scroll(root block)}@keyframes read-position{to{transform:scaleX(1)}}}
+@media print{body::after{display:none}}
 `.trim();
 
 // sha256 of the exact inline <style> content, exported so build.mjs can pin
