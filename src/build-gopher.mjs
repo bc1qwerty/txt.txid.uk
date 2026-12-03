@@ -218,6 +218,7 @@ async function buildRoot(newsStats, learnStats) {
   lines.push(gInfo('======================================'));
   lines.push(gInfo(''));
   lines.push(gInfo('A text-only mirror of the txid.uk sites'));
+  lines.push(gInfo('Tip: tip@txid.uk (Lightning)'));
   lines.push(gInfo('over Gopher (RFC 1436).'));
   lines.push(gInfo(''));
   lines.push(gDir(`News  (${newsStats.count} posts + ${newsStats.digests} digests)`, '/news/'));

@@ -250,6 +250,7 @@ async function buildLanding(newsFeed, learnFeed) {
 
   let doc = '# txt.txid.uk\n\n';
   doc += 'A text-only mirror of the txid.uk sites over Gemini.\n\n';
+  doc += 'Tip: tip@txid.uk (Lightning)\n\n';
   doc += '## Sections\n\n';
   doc += `=> /news/ News, ${newsCount} posts`;
   if (digestCount) doc += ` + ${digestCount} digests`;

@@ -50,7 +50,7 @@ function nav() {
 }
 
 function footer() {
-  return `<footer><p>Text-only mirror of <a href="https://txid.uk">txid.uk</a>.</p></footer>`;
+  return `<footer><p>Text-only mirror of <a href="https://txid.uk">txid.uk</a>.</p><p>Tip: tip@txid.uk (Lightning)</p></footer>`;
 }
 
 export function fullSiteBanner(url, label = 'View on full site') {
