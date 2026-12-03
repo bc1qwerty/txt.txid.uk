@@ -43,7 +43,7 @@ img{max-width:100%;height:auto}
 .skip-link:focus{left:1em;top:1em}
 html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 @media (pointer:coarse),(display-mode:standalone){*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}}
-@supports (animation-timeline:scroll()){body::after{content:"";position:fixed;top:0;left:0;width:100%;height:2px;background:#f7931a;transform-origin:0 50%;transform:scaleX(0);z-index:1000;pointer-events:none;animation:read-position linear both;animation-timeline:scroll(root block)}@keyframes read-position{to{transform:scaleX(1)}}}
+@supports (animation-timeline:scroll()){body::after{content:"";position:fixed;top:0;left:0;width:100%;height:2px;background:#f7931a;transform-origin:0 50%;transform:scaleX(0);z-index:1000;pointer-events:none;animation-name:read-position;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root block)}@keyframes read-position{to{transform:scaleX(1)}}}
 @media print{body::after{display:none}}
 `.trim();
 
