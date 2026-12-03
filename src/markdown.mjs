@@ -168,8 +168,8 @@ function renderList(lines, i) {
     let inner;
     const checked = !ordered && it.text.match(/^\[[xX]\]\s+(.*)/);
     const unchecked = !ordered && it.text.match(/^\[ \]\s+(.*)/);
-    if (checked) inner = `☑ ${renderInline(checked[1])}`;
-    else if (unchecked) inner = `☐ ${renderInline(unchecked[1])}`;
+    if (checked) inner = `[x] ${renderInline(checked[1])}`;
+    else if (unchecked) inner = `[ ] ${renderInline(unchecked[1])}`;
     else inner = renderInline(it.text);
     let sub = '';
     for (let j = 0; j < it.kids.length;) {

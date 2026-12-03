@@ -134,7 +134,7 @@ test('markdown → HTML: 들여쓴 항목은 하위 목록, 끊긴 번호 목록
   const html = renderMarkdown('1. 하나\n   - 가\n   - 나\n2. 둘\n\n문단\n\n3. 셋');
   assert.match(html, /<ol><li>하나<ul><li>가<\/li><li>나<\/li><\/ul><\/li><li>둘<\/li><\/ol>/);
   assert.match(html, /<ol start="3"><li>셋<\/li><\/ol>/);
-  assert.match(renderMarkdown('- [x] 끝\n- [ ] 남음'), /<ul><li>☑ 끝<\/li><li>☐ 남음<\/li><\/ul>/);
+  assert.match(renderMarkdown('- [x] 끝\n- [ ] 남음'), /<ul><li>\[x\] 끝<\/li><li>\[ \] 남음<\/li><\/ul>/);
 });
 
 test('gemtext: 들여쓴 항목도 목록 줄로 / gopher: 깊은 슬러그 링크는 파일 이름 규칙(_)으로', () => {
