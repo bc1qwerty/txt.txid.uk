@@ -579,6 +579,7 @@ async function buildHeaders() {
   const body = `/*
   Content-Security-Policy: default-src 'none'; style-src 'sha256-${CSS_SHA256}'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
   X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 `;
   await emit('_headers', body);
